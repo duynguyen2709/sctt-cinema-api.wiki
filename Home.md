@@ -120,7 +120,7 @@ http://167.179.80.90:8000/client/public/movies?clientid=1&reqdate=1568951358807&
 ```
 
 
-## 1. API GET ROOM STATUS
+## 2. API GET ROOM STATUS
 <b>Call khi click 1 suất chiếu, lấy tình trạng chỗ ngồi của phòng chiếu</b>
 
 <ul>
