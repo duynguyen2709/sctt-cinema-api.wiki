@@ -132,9 +132,14 @@ http://167.179.80.90:8000/client/public/movies?clientid=1&reqdate=1568951358807&
 
 ## Example Request
 
+#### RequestParam
 | Field Name | Value|
 | -----------|--------|
 | showtimeID | ID suất chiếu|
+
+#### QueryStringParam (Phía sau ?)
+| Field Name | Value|
+| -----------|--------|
 | clientid   | 1|
 | reqdate    | 1568951358807|
 | sig        |33b8eb35e3a882351d9ced0f67f4f8aac20165db3ef270f3d6f50ae757d3828a|
