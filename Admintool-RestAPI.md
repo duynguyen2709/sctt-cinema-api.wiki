@@ -42,7 +42,7 @@
 | theaterID  | Integer| ID Rạp phim `(tự sinh ra khi create)` |
 | theaterName      | String| Tên rạp phim|
 | address      | String| Địa chỉ rạp phim|
-| provinceCode      | Integer| Mã tỉnh, tham khảo tại [đây]() |
+| provinceCode      | Integer| Mã tỉnh, tham khảo tại [đây](https://github.com/duynguyen2709/sctt-cinema-api/wiki/PROVINCE-CODE) |
 
 ### Example
 
