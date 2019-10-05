@@ -42,7 +42,7 @@
 | theaterID  | Integer| ID Rạp phim `(tự sinh ra khi create)` |
 | theaterName      | String| Tên rạp phim|
 | address      | String| Địa chỉ rạp phim|
-| provinceCode      | Integer| Mã tỉnh, tham khảo tại [đây](https://github.com/duynguyen2709/sctt-cinema-api/wiki/PROVINCE-CODE) |
+| provinceCode      | Integer| Mã tỉnh, tham khảo tại [đây]() |
 
 ### Example
 
@@ -81,6 +81,7 @@
 | Method | Path| Body | Description| Response|
 | -----------|--------| -----------|--------|--------|
 | GET | `/rooms`| |Get all rooms| List`<RoomEntity>`|
+| GET | `/rooms?theaterID=xxx`| |Get all rooms of theater` xxx`| List`<RoomEntity>`|
 | GET |`/rooms/{roomID}`|| Get 1 room with {id}|TheaterEntity|
 | POST| `/rooms`| RoomEntity| Create new Room|new RoomEntity|
 | PUT| `/rooms{roomID}` | RoomEntity| Update Room with {id}| Updated RoomEntity|
@@ -91,6 +92,66 @@
 | Field Name            | Type   | Description  |
 | -------------         |--------| -----|
 | roomID  | Integer| ID phòng `(tự sinh ra khi create)` |
-| roomType      | Integer| Loại phòng `(1 - Rạp phòng / 2 - phòng VIP)`|
 | roomNumber      | Integer| Số phòng|
 | theaterID      | Integer| ID rạp chiếu (Khóa ngoại -> Theater)|
+
+## 3. Table <b>MOVIE</b>
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Path: <code>/movies</code></li>
+      <li>Content-type: application/json</li>
+</ul>
+
+## Request
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/movies`| |Get all movies| List`<MovieEntity>`|
+| GET |`/movies/{movieID}`|| Get 1 movie with {id}|MovieEntity|
+| POST| `/movies`| RoomEntity| Create new Movie|new MovieEntity|
+| PUT| `/movies/{movieID}` | RoomEntity| Update Movie with {id}| Updated MovieEntity|
+| DELETE | `/movies/{movieID}`|| Delete Movie with {id}| true/false|
+
+### <b>MovieEntity</b>
+
+| Field Name | Type   | Description  |
+| -----------|--------| -------------|
+| movieID  | Integer| ID phim `(tự sinh ra khi create)` |
+| movieName | String| Tên bộ phim|
+| timeInMinute | Integer| Độ dài bộ phim (tính theo phút)|
+| category | String| Thể loại phim|
+| imageURL | String| URL ảnh đại diện của phim |
+| trailerURL| String | URL trailer của phim |
+| screenshots| List<String> | URL các ảnh trong phim |
+| description| String | Mô tả của phim |
+| dateFrom| Date (yyyy-mm-dd) | Ngày bắt đầu công chiếu |
+| status| Integer| trạng thái của phim `(0 - NGƯNG CHIẾU/ 1- ĐANG CHIẾU/ 2 - SẮP CHIẾU)` |
+| baseTicketPrice| long | giá vé phim |
+
+## 4. Table <b>BUZCONFIG</b>
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Path: <code>/buzconfigs</code></li>
+      <li>Content-type: application/json</li>
+</ul>
+
+## Request
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/buzconfigs`| |Get all config| List`<BuzConfigEntity>`|
+| GET |`/buzconfigs/{section}/{buzKey}`|| Get 1 config with {section,buzKey}|BuzConfigEntity|
+| POST| `/buzconfigs`| BuzConfigEntity| Create new config|new BuzConfigEntity|
+| PUT| `/buzconfigs/{section}/{buzKey}` | BuzConfigEntity| Update config with {section,buzKey}| Updated BuzConfigEntity|
+| DELETE | `/buzconfigs/{section}/{buzKey}`|| Delete config with {section,buzKey}| true/false|
+
+### <b>MovieEntity</b>
+
+| Field Name | Type   | Description  |
+| -----------|--------| -------------|
+| section  | String| section của config |
+| buzKey | String| key của config|
+| buzValue | Integer| giá trị|
+| description | String| Mô tả|
