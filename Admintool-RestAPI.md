@@ -147,7 +147,7 @@
 | PUT| `/buzconfigs/{section}/{buzKey}` | BuzConfigEntity| Update config with {section,buzKey}| Updated BuzConfigEntity|
 | DELETE | `/buzconfigs/{section}/{buzKey}`|| Delete config with {section,buzKey}| true/false|
 
-### <b>MovieEntity</b>
+### <b>BuzConfigEntity</b>
 
 | Field Name | Type   | Description  |
 | -----------|--------| -------------|
