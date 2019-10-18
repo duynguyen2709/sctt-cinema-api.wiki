@@ -155,3 +155,32 @@
 | buzKey | String| key của config|
 | buzValue | Integer| giá trị|
 | description | String| Mô tả|
+
+
+## 5. Table <b>USER</b>
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Path: <code>/users</code></li>
+      <li>Content-type: application/json</li>
+</ul>
+
+## Request
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/users`| |Get all user| List`<UserEntity>`|
+| GET |`/users/{email}`|| Get 1 user with {email}|UserEntity|
+| POST| `/users`| UserEntity| Create new user|new UserEntity|
+| PUT| `/users/{email}` | UserEntity| Update user with {email}| Updated UserEntity|
+| DELETE | `/users/{email}`|| Delete user with {email}| true/false|
+
+### <b>UserEntity</b>
+
+| Field Name | Type   | Description  |
+| -----------|--------| -------------|
+| email  | String| email của user |
+| password | String| mật khẩu của user (chỉ dùng khi create)|
+| fullName | String| họ tên đầy đủ|
+| role | Integer| Quyền hạn của user (0-ADMIN / 1 - STAFF)|
+| phoneNumber | String| Số điện thoại của user|
