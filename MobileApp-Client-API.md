@@ -122,7 +122,199 @@ http://167.179.80.90:8000/client/public/movies?clientid=1&reqdate=1568951358807&
 ```
 
 
-## 2. API GET ROOM STATUS
+## 2. API GET LIST THEATER
+<b>Call khi nhấn button `Đặt vé theo rạp`, lấy danh sách rạp theo từng tỉnh</b>
+
+![Image](https://i.imgur.com/d32kV3E.png)
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Path: <code>/public/theaters</code></li>
+      <li>Method: GET</li>
+      <li>Content-type: application/json</li>
+</ul>
+
+
+#### Full request
+
+```
+http://167.179.80.90:8000/client/public/theaters?clientid=1&reqdate=1568951358807&sig=33b8eb35e3a882351d9ced0f67f4f8aac20165db3ef270f3d6f50ae757d3828a
+```
+
+### Data Object Response
+
+| Field Name            | Type   | Description  |
+| -------------         |--------| -----|
+| data  | Map<String, List`<Theater>`| Map <Tên tỉnh, Danh sách rạp> |
+
+<b> Thông tin cần quan tâm trong `Theater`</b>: 
++ `theaterName` để hiển thị
++ `theaterID` để get lịch chiếu 
+
+```json
+{   
+    "returnCode":1,
+    "returnMessage":"SUCCESS",
+    "data":{
+    "TP HCM":[
+                {
+                    "theaterID":2,
+                    "theaterName":"SCTT Crescent Mall"
+                },
+                {
+                    "theaterID":14,
+                    "theaterName":"SCTT Aeon Bình Tân"
+                },
+                {
+                    "theaterID":6,
+                    "theaterName":"SCTT Pearl Plaza"
+                },
+                {
+                    "theaterID":19,
+                    "theaterName":"SCTT Vincom Center Landmark 81"
+                },
+                {
+                    "theaterID":1,
+                    "theaterName":"SCTT Hùng Vương Plaza"
+                },
+                {
+                    "theaterID":18,
+                    "theaterName":"SCTT IMC Trần Quang Khải"
+                },
+                {
+                    "theaterID":20,
+                    "theaterName":"SCTT Satra Củ Chi"
+                },
+                {
+                    "theaterID":9,
+                    "theaterName":"SCTT CT Plaza"
+                },
+                {
+                    "theaterID":10,
+                    "theaterName":"SCTT Pandora City"
+                },
+                {
+                    "theaterID":12,
+                    "theaterName":"SCTT Vincom Gò Vấp"
+                },
+                {
+                    "theaterID":17,
+                    "theaterName":"SCTT Sư Vạn Hạnh"
+                },
+                {
+                    "theaterID":7,
+                    "theaterName":"SCTT Liberty Citypoint"
+                },
+                {
+                    "theaterID":8,
+                    "theaterName":"SCTT Vincom Đồng Khởi"
+                },
+                {
+                    "theaterID":5,
+                    "theaterName":"SCTT Vivo City"
+                }
+            ],
+        "Bình Dương":[
+                {
+                    "theaterID":49,
+                    "theaterName":"CGV Bình Dương Square"
+                },
+                {
+                    "theaterID":51,
+                    "theaterName":"CGV Empire"
+                },
+                {
+                    "theaterID":50,
+                    "theaterName":"CGV Aeon Canary"
+                }
+            ]
+}
+```
+
+## 3. API GET DANH SÁCH LỊCH CHIẾU
+<b>Call khi click vào rạp/ phim, lấy danh sách lịch chiếu theo rạp/ theo phim</b>
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Path: <code>/public/showtimes</code></li>
+      <li>Method: GET</li>
+      <li>Content-type: application/json</li>
+</ul>
+
+## Example Request
+
+#### QueryStringParam (Phía sau ?)
+| Field Name | Value|
+| -----------|--------|
+| type | Loại suất chiếu cần lấy (`1 - THEO PHIM` / `2 - THEO RẠP`)|
+| id | ID của phim / rạp|
+| date | Ngày|
+
+#### Full request
+
+```
+http://167.179.80.90:8000/client/public/showtimes?type=2&id=1&date=20191023
+```
+
+### Data Object Response
+
+| Field Name  | Type    | Description  |
+| ------------|-------- | -----|
+| showtimes  | Map<String, Map<String, List<ShowtimeEntity>>> | Map chứa thông tin suất chiếu theo định dạng <Text Hiển Thị, <Định Dang, List<Suất Chiếu>>> |
+
+
+### ShowtimeEntity
+
+| Field Name  | Type    | Description  |
+| ------------|-------- | -----|
+| showtimeID | Integer | ID suất chiếu |
+| startTime | String | Thời gian bắt đầu |
+
+
+## Example 
+
+```json
+{
+    "returnCode":1,
+    "returnMessage":"SUCCESS",
+    "data":{
+        "showtimes":{
+            "TRU TIÊN":{
+                "2D":[
+                        {
+                            "showtimeID":309,
+                            "startTime":"21:10"
+                        }
+                    ]
+                },
+            "SHAUN THE SHEEP: NGƯỜI BẠN NGOÀI HÀNH TINH":{
+                "2D":[
+                        {
+                            "showtimeID":386,
+                            "startTime":"20:00"
+                        }
+                    ]
+                },
+            "NA TRA: MA ĐỒNG GIÁNG THẾ":{
+                "3D":[
+                        {
+                            "showtimeID":78,
+                            "startTime":"21:10"
+                        }
+                     ],
+                "2D":[
+                        {
+                            "showtimeID":1,
+                            "startTime":"21:10"
+                        }
+                    ]
+                }
+            }
+        }
+}
+```
+
+## 4. API GET ROOM STATUS
 <b>Call khi click 1 suất chiếu, lấy tình trạng chỗ ngồi của phòng chiếu</b>
 
 <ul>
