@@ -127,6 +127,7 @@ http://167.179.80.90:8000/client/public/movies?clientid=1&reqdate=1568951358807&
 
 ![Image](https://i.imgur.com/d32kV3E.png)
 
+
 <ul>
       <li>Protocol: HTTP</li>
       <li>Path: <code>/public/theaters</code></li>
@@ -313,6 +314,8 @@ http://167.179.80.90:8000/client/public/showtimes?type=2&id=1&date=20191023
         }
 }
 ```
+
+![Image](https://www.upsieutoc.com/images/2019/10/22/94e5a6fb0201e55fbc10.png)
 
 ## 4. API GET ROOM STATUS
 <b>Call khi click 1 suất chiếu, lấy tình trạng chỗ ngồi của phòng chiếu</b>
