@@ -3,12 +3,10 @@
 
 - API login cho user để lấy token.
 - <b>Token sau khi có được sẽ gửi kèm trong header của request theo dạng `Authentication: Bearer "token"`</b>
-- <b> Có 2 loại login : đăng nhập thường bằng email + password (`type = 1`) hoặc đăng nhập bằng facebook/google (`type = 2`) </b>
-- Login `type = 2` chỉ có ở mobile app
-- Web Admintool mặc định đăng nhập bằng `type = 1`
 
 ## Host: <b> http://167.179.80.90:8000/ </b>
 
+## 1. Api LOGIN
 <ul>
       <li>Protocol: HTTP</li>
       <li>Path: <code>/login</code></li>
@@ -16,24 +14,11 @@
       <li>Content-type: application/json</li>
 </ul>
 
-## 1. Login bằng email + password (type = 1)
-
 ### Request Body
 | Field Name |Type    | Description|
 | -----------|--------|------------|
 | username   | String | email của user|
 | password   | String | password|
-| type       | Integer| 1 |
-
-## 2. Login bằng facebook/google (type = 2)
-
-### Request Body
-| Field Name |Type    | Description|
-| -----------|--------|------------|
-| username   | String | Email của user|
-| fullName   | String | Họ tên của user|
-| phoneNumber| String | SĐT của user|
-| type       | Integer| 2 |
 
 
 ### Data Object Response
@@ -79,3 +64,41 @@
 | -1| WRONG_USERNAME_OR_PASSWORD | Sai tên đăng nhập/ mật khẩu|
 | -401   | UNAUTHORIZE | Token gửi kèm request không hợp lệ|
 | -402| TOKEN_EXPIRED | Token đã hết hạn|
+
+
+## 2. Api SIGNUP
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Path: <code>/client/public/signup</code></li>
+      <li>Method: POST</li>
+      <li>Content-type: application/json</li>
+</ul>
+
+### Request Body
+| Field Name |Type    | Description|
+| -----------|--------|------------|
+| email      | String | email của user|
+| password   | String | password của user|
+| fullName   | String | họ tên của user|
+| phoneNumber| String | SĐT của user|
+
+
+### Data Object Response
+
+| Field Name  | Type   | Description  |
+| ------------|--------| ------------|
+| token    | String   | token sau khi login thành công |
+| user   | UserEntity | Thông tin về user|
+
+### <b>`UserEntity`</b>
+
+| Field Name  | Type   | Description  |
+| ------------|--------| ------------|
+| email    | String   | Email của user |
+| fullName   | String | Họ tên của user|
+| phoneNumber| String | SĐT của user|
+| totalAccumulation| Long | Số tiền user đã tích lũy|
+
+### <b>Example</b>
+
+![Image](https://www.upsieutoc.com/images/2019/10/26/Screenshot-from-2019-10-26-10-13-32.png)
