@@ -36,7 +36,6 @@
 | Field Name |Type    | Description|
 | -----------|--------|------------|
 | showtimeID | Integer| ID suất chiếu|
-| roomID     | Integer| ID phòng chiếu|
 | email      | String | Email khách hàng|
 | seatCodes  | List<`String`> | Các chỗ ngồi mà khách hàng đặt|
 
