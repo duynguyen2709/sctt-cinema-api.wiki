@@ -64,7 +64,7 @@
     "data": {
         "ticketID": 1910010001,
         "movieName": "JOKER",
-        "poster": "...url..."
+        "poster": "...url...",
         "date": "01-10-2019",
         "time": "19:00 ~ 21:00",
         "theaterName": "test",
