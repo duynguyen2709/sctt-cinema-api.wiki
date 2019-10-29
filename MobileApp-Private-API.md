@@ -48,6 +48,7 @@
 | ------------|--------| ------------|
 | ticketID    | Long   | ID vé được tạo |
 | movieName   | String | Tên phim|
+| poster   | String | Ảnh poster của phim |
 | date        | String | Ngày chiếu|
 | time        | String | Thời gian chiếu|
 | theaterName | String | Tên rạp phim|
@@ -63,6 +64,7 @@
     "data": {
         "ticketID": 1910010001,
         "movieName": "JOKER",
+        "poster": "...url..."
         "date": "01-10-2019",
         "time": "19:00 ~ 21:00",
         "theaterName": "test",
@@ -120,27 +122,41 @@ http://167.179.80.90:8000/client/private/history/naduy.hcmus@gmail.com
     "returnMessage": "SUCCESS",
     "data": [
         {
-        "ticketID": 1910010001,
-        "movieName": "JOKER",
-        "date": "01-10-2019",
-        "time": "19:00 ~ 21:00",
-        "theaterName": "test",
-        "roomNumber": "1",
-        "seatCodes": "A1,A2",
-        "totalPrice":200000,
-        "extraInfo":""
-    },
-    {
-        "ticketID": 1910020001,
-        "movieName": "Natra",
-        "date": "02-10-2019",
-        "time": "19:00 ~ 21:00",
-        "theaterName": "test 2",
-        "roomNumber": "2",
-        "seatCodes": "A1",
-        "totalPrice":90000,
-        "extraInfo":"Khuyến mãi"
-    }
+            "ticketID": 1910290001,
+            "movieName": "NA TRA: MA ĐỒNG GIÁNG THẾ",
+            "poster": "https://www.cgv.vn/media/catalog/product/cache/1/image/c5f0a1eff4c394a251036189ccddaacd/p/o/poster_natra-final_1_.jpg",
+            "date": "29-10-2019",
+            "time": "21:10 ~ 23:05",
+            "theaterName": "SCTT Hùng Vương Plaza",
+            "roomNumber": "1",
+            "seatCodes": "A1, A2",
+            "totalPrice": 180000,
+            "extraInfo": null
+        },
+        {
+            "ticketID": 1910290003,
+            "movieName": "HUNG THẦN ĐẠI DƯƠNG",
+            "poster": "https://cdn3.yeuphimmoi.com/wp-content/uploads/2019/08/poster.medium-32.jpg",
+            "date": "30-10-2019",
+            "time": "10:00 ~ 11:40",
+            "theaterName": "SCTT Vincom Gò Vấp",
+            "roomNumber": "4",
+            "seatCodes": "A1, A2, A3, A4",
+            "totalPrice": 440000,
+            "extraInfo": null
+        },
+        {
+            "ticketID": 1910290002,
+            "movieName": "NA TRA: MA ĐỒNG GIÁNG THẾ",
+            "poster": "https://www.cgv.vn/media/catalog/product/cache/1/image/c5f0a1eff4c394a251036189ccddaacd/p/o/poster_natra-final_1_.jpg",
+            "date": "31-10-2019",
+            "time": "15:40 ~ 17:35",
+            "theaterName": "SCTT Aeon Tân Phú",
+            "roomNumber": "1",
+            "seatCodes": "A1",
+            "totalPrice": 90000,
+            "extraInfo": null
+        }
     ]
 }
 ```
