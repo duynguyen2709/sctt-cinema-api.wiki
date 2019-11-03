@@ -4,7 +4,7 @@
 - Private API call từ phía app, dành cho các action cần authorized user.
 - Authenticatate request bằng [JWT](https://jwt.io/introduction/) có được sau khi user đăng nhập thành công.
 
-## Host: <b> http://167.179.80.90:8000/client/private </b>
+## Host: <b> http://167.179.80.90:8000/ </b>
 
 ### REQUEST HEADER
 
@@ -27,7 +27,7 @@
 
 <ul>
       <li>Protocol: HTTP</li>
-      <li>Path: <code>/createticket</code></li>
+      <li>Path: <code>/client/private/createticket</code></li>
       <li>Method: POST</li>
       <li>Content-type: application/json</li>
 </ul>
@@ -83,7 +83,7 @@
 
 <ul>
       <li>Protocol: HTTP</li>
-      <li>Path: <code>/payticket/{ticketID}</code></li>
+      <li>Path: <code>/client/private/payticket/{ticketID}</code></li>
       <li>Method: POST</li>
       <li>Content-type: application/json</li>
 </ul>
@@ -99,7 +99,7 @@ http://167.179.80.90:8000/client/private/payticket/1910010001
 
 <ul>
       <li>Protocol: HTTP</li>
-      <li>Path: <code>/history/{email}</code></li>
+      <li>Path: <code>/client/private/history/{email}</code></li>
       <li>Method: GET / POST</li>
       <li>Content-type: application/json</li>
 </ul>
