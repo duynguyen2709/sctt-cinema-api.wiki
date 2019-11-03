@@ -355,6 +355,14 @@ http://167.179.80.90:8000/client/public/showtimes/status/1?clientid=1&reqdate=15
 | roomID      | Integer | ID phòng chiếu|
 | seats       | List<List<`Seat`>> | Mảng trạng thái chỗ ngồi|
 
+### Seat Entity
+
+| Field Name   | Type    | Description  |
+| -------------|-------- | -----|
+| seatCode     | String  | Mã ghế (A1..H1..)|
+| seatType     | Integer | Loại ghế `(1 - THƯỜNG / 2 - VIP)`|
+| status       | Integer | Trạng thái `(0 - TRỐNG / 1 - ĐÃ ĐẶT)`|
+
 ```json
 {
     "returnCode": 1,
