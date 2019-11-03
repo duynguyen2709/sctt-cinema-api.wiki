@@ -4,7 +4,7 @@
 - Public API call từ phía app.
 - Authenticatate request bằng [HMAC (Sha256)](https://dotnettutorials.net/lesson/hmac-authentication-web-api/)
 
-## Host: <b> http://167.179.80.90:8000/client </b>
+## Host: <b> http://167.179.80.90:8000/ </b>
 
 ### REQUEST FORMAT
 
@@ -54,7 +54,7 @@ public static String hashSHA256(String input) throws NoSuchAlgorithmException {
 
 <ul>
       <li>Protocol: HTTP</li>
-      <li>Path: <code>/public/movies</code></li>
+      <li>Path: <code>/client/public/movies</code></li>
       <li>Method: GET</li>
       <li>Content-type: application/json</li>
 </ul>
@@ -130,7 +130,7 @@ http://167.179.80.90:8000/client/public/movies?clientid=1&reqdate=1568951358807&
 
 <ul>
       <li>Protocol: HTTP</li>
-      <li>Path: <code>/public/theaters</code></li>
+      <li>Path: <code>/client/public/theaters</code></li>
       <li>Method: GET</li>
       <li>Content-type: application/json</li>
 </ul>
@@ -237,7 +237,7 @@ http://167.179.80.90:8000/client/public/theaters?clientid=1&reqdate=156895135880
 
 <ul>
       <li>Protocol: HTTP</li>
-      <li>Path: <code>/public/showtimes</code></li>
+      <li>Path: <code>/client/public/showtimes</code></li>
       <li>Method: GET</li>
       <li>Content-type: application/json</li>
 </ul>
@@ -322,7 +322,7 @@ http://167.179.80.90:8000/client/public/showtimes?type=2&id=1&date=20191023
 
 <ul>
       <li>Protocol: HTTP</li>
-      <li>Path: <code>/public/showtimes/status/{showtimeID}</code></li>
+      <li>Path: <code>/client/public/showtimes/status/{showtimeID}</code></li>
       <li>Method: GET</li>
       <li>Content-type: application/json</li>
 </ul>
