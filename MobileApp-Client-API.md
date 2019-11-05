@@ -353,6 +353,8 @@ http://167.179.80.90:8000/client/public/showtimes/status/1?clientid=1&reqdate=15
 | ------------|-------- | -----|
 | showtimeID  | Integer | ID suất chiếu |
 | roomID      | Integer | ID phòng chiếu|
+| basePrice   | Long    | Giá vé 1 ghế thường |
+| VIPPrice    | Long    | Giá vé 1 ghế VIP |
 | seats       | List<List<`Seat`>> | Mảng trạng thái chỗ ngồi|
 
 ### Seat Entity
@@ -370,6 +372,8 @@ http://167.179.80.90:8000/client/public/showtimes/status/1?clientid=1&reqdate=15
     "data": {
         "showtimeID": 1,
         "roomID": 1,
+        "basePrice": 90000,
+        "VIPPrice": 108000,
         "seats": [
             [
                 {
