@@ -67,7 +67,6 @@
 }
 ```
 
-
 ## 2. Table <b>ROOM</b>
 
 <ul>
@@ -84,7 +83,7 @@
 | GET | `/rooms?theaterID=xxx`| |Get all rooms of theater` xxx`| List`<RoomEntity>`|
 | GET |`/rooms/{roomID}`|| Get 1 room with {id}|TheaterEntity|
 | POST| `/rooms`| RoomEntity| Create new Room|new RoomEntity|
-| PUT| `/rooms{roomID}` | RoomEntity| Update Room with {id}| Updated RoomEntity|
+| PUT| `/rooms/{roomID}` | RoomEntity| Update Room with {id}| Updated RoomEntity|
 | DELETE | `/rooms/{roomID}`|| Delete Room with {id}| true/false|
 
 ### <b>RoomEntity</b>
@@ -94,8 +93,38 @@
 | roomID  | Integer| ID phòng `(tự sinh ra khi create)` |
 | roomNumber      | Integer| Số phòng|
 | theaterID      | Integer| ID rạp chiếu (Khóa ngoại -> Theater)|
+| theaterName    | String | Tên rạp chiếu |
 
-## 3. Table <b>MOVIE</b>
+## 3. Table <b>SEAT</b>
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Path: <code>/seats</code></li>
+      <li>Content-type: application/json</li>
+</ul>
+
+## Request
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/seats`| |Get all seats| List`<SeatEntity>`|
+| GET | `/seats?roomID=xxx`| |Get all seats of rooms ` xxx`| List`<SeatEntity>`|
+| GET |`/seats/{roomID}/{seatCode}`|| Get 1 seat with {roomID,seatCode}|SeatEntity|
+| POST| `/seats`| SeatEntity| Create new Room|new SeatEntity|
+| PUT| `/seats/{roomID}/{seatCode}` | RoomEntity| Update Room with {roomID,seatCode}| Updated SeatEntity|
+| DELETE | `/seats/{roomID}/{seatCode}`|| Delete Room with {roomID,seatCode}| true/false|
+
+### <b>SeatEntity</b>
+
+| Field Name            | Type   | Description  |
+| -------------         |--------| -----|
+| roomID  <b>(*)</b>| Integer| ID phòng (Khóa ngoại -> Room) |
+| seatCode     <b>(*)</b>  | String| Mã ghế|
+| seatType      | Integer| Loại ghế `(1 - THƯỜNG / 2 - VIP)`|
+| rowNo    | Integer | Số hàng |
+| columnNo    | Integer | Số cột |
+
+## 4. Table <b>MOVIE</b>
 
 <ul>
       <li>Protocol: HTTP</li>
@@ -129,7 +158,7 @@
 | status| Integer| trạng thái của phim `(0 - NGƯNG CHIẾU/ 1- ĐANG CHIẾU/ 2 - SẮP CHIẾU)` |
 | baseTicketPrice| long | giá vé phim |
 
-## 4. Table <b>BUZCONFIG</b>
+## 5. Table <b>BUZCONFIG</b>
 
 <ul>
       <li>Protocol: HTTP</li>
@@ -157,7 +186,7 @@
 | description | String| Mô tả|
 
 
-## 5. Table <b>USER</b>
+## 6. Table <b>USER</b>
 
 <ul>
       <li>Protocol: HTTP</li>
@@ -184,3 +213,35 @@
 | fullName | String| họ tên đầy đủ|
 | role | Integer| Quyền hạn của user (0-ADMIN / 1 - STAFF)|
 | phoneNumber | String| Số điện thoại của user|
+
+
+
+## 7. Table <b>SHOWTIME</b>
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Path: <code>/showtimes</code></li>
+      <li>Content-type: application/json</li>
+</ul>
+
+## Request
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/showtimes`| |Get all showtime| List`<ShowtimeEntity>`|
+| GET |`/showtimes/{showtimeID}`|| Get 1 showtime with {email}|ShowtimeEntity|
+| POST| `/showtimes`| ShowtimeEntity| Create new showtime|new ShowtimeEntity|
+| PUT| `/showtimes/{showtimeID}` | ShowtimeEntity| Update showtime with {showtimeID}| Updated ShowtimeEntity|
+| DELETE | `/showtimes/{showtimeID}`|| Delete showtime with {showtimeID}| true/false|
+
+### <b>ShowtimeEntity</b>
+
+| Field Name | Type   | Description  |
+| -----------|--------| -------------|
+| showtimeID  | Integer| ID của suất chiếu |
+| movieID | Integer| ID của phim được chiếu|
+| movieFormat | Integer| Định dạng phim (selection: `1 - phim 2D , 2 - phim 3D`)|
+| theaterID | Integer| ID Rạp chiếu|
+| roomID | Integer| ID phòng chiếu|
+| timeFrom | DateTime (yyyy-MM-dd hh:mm)| Thời gian bắt đầu chiếu|
+| status | int| Trạng thái suất chiếu (0 - NGỪNG CHIẾU / 1 - ĐANG CHIẾU )|
